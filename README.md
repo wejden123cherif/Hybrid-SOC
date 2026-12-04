@@ -6,6 +6,12 @@ A hands-on SOC engineering laboratory built on four VMware virtual machines. The
 
 ## Architecture
 
+![Graphical architecture of the four-VM Hybrid SOC](architecture/hybrid-soc-architecture.svg)
+
+*Four-VM SOC design: isolated monitored segment, combined NIDS/HIDS sensor, and centralized SIEM and visualization.*
+
+### Logical data flow
+
 ```mermaid
 flowchart LR
   subgraph MON["Monitored network — 192.168.10.0/24"]

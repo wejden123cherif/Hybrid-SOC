@@ -1,5 +1,9 @@
 # Architecture and design decisions
 
+![Hybrid SOC graphical architecture](../architecture/hybrid-soc-architecture.svg)
+
+The graphical architecture is a design view. The management interfaces and dedicated unnumbered capture interface are detailed below.
+
 ## Addressing plan
 
 | VM | Monitored network (VMnet2) | Management (VMnet1) |
@@ -19,7 +23,8 @@ VMnet2 is an isolated host-only segment with the host adapter and DHCP disabled.
 | Target agent | Wazuh Manager | TCP 1514; enrollment TCP 1515 |
 | Universal Forwarder | Splunk | TCP 9997 |
 | Browser | Splunk UI | TCP 8000 |
-| Splunk management API | Analytics client | TCP 8089 |
+| Analytics client | Splunk management API | TCP 8089 |
+| Browser | Grafana UI | TCP 3000 (default) |
 | Chrony clients | Target time source | UDP 123 |
 
 Wazuh REST API (55000) is not necessary for agent communication. Restrict administrative endpoints and enrollment to trusted management peers. The sensor capture NIC has no IPv4 or IPv6 address; promiscuous reception is verified with peer traffic rather than assuming VMware visibility.

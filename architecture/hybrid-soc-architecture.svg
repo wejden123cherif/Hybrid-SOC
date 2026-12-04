@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc"><title id="title">Hybrid Security Operations Center architecture</title><desc id="desc">Four virtual machines, two isolated host-only networks, passive Suricata and Zeek monitoring, Wazuh endpoint monitoring, Splunk indexing, and Grafana visualization.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#324e68"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#f5f8fc" stroke="none" stroke-width="1.3"/>
+<rect x="24" y="22" width="1552" height="76" rx="15" fill="#142b41" stroke="none" stroke-width="1.3"/>
+<path d="M54 43 L75 35 L96 43 V61 Q96 76 75 87 Q54 76 54 61 Z" fill="none" stroke="#fff" stroke-width="3"/><path d="M65 60 L72 67 L85 53" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+<text x="115" y="55" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#fff" text-anchor="start">HYBRID SECURITY OPERATIONS CENTER</text>
+<text x="117" y="80" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#c8d8e7" text-anchor="start">Four-VM VMware laboratory  •  Network + endpoint detection  •  Centralized security analytics</text>
+<rect x="24" y="120" width="440" height="602" rx="18" fill="#fdf0f1" stroke="#a43840" stroke-width="1.3"/>
+<rect x="24" y="120" width="440" height="83" rx="18" fill="#a43840" stroke="none" stroke-width="1.3"/>
+<rect x="24" y="170" width="440" height="33" rx="0" fill="#a43840" stroke="none" stroke-width="1.3"/>
+<text x="46" y="152" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#fff" text-anchor="start">01  |  Test network</text>
+<text x="46" y="180" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#fff" text-anchor="start">VMnet2  ·  192.168.10.0/24</text>
+<rect x="580" y="120" width="440" height="602" rx="18" fill="#eaf4fd" stroke="#1b6599" stroke-width="1.3"/>
+<rect x="580" y="120" width="440" height="83" rx="18" fill="#1b6599" stroke="none" stroke-width="1.3"/>
+<rect x="580" y="170" width="440" height="33" rx="0" fill="#1b6599" stroke="none" stroke-width="1.3"/>
+<text x="602" y="152" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#fff" text-anchor="start">02  |  Detection server</text>
+<text x="602" y="180" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#fff" text-anchor="start">VMnet1 management  ·  192.168.123.11</text>
+<rect x="1136" y="120" width="440" height="602" rx="18" fill="#eaf7f0" stroke="#276c57" stroke-width="1.3"/>
+<rect x="1136" y="120" width="440" height="83" rx="18" fill="#276c57" stroke="none" stroke-width="1.3"/>
+<rect x="1136" y="170" width="440" height="33" rx="0" fill="#276c57" stroke="none" stroke-width="1.3"/>
+<text x="1158" y="152" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#fff" text-anchor="start">03  |  SOC analytics</text>
+<text x="1158" y="180" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#fff" text-anchor="start">VMnet1 management  ·  192.168.123.30</text>
+<rect x="44" y="220" width="400" height="125" rx="12" fill="#fff" stroke="#dcb6b8" stroke-width="1.3"/>
+<rect x="60" y="238" width="58" height="58" rx="10" fill="#a43840" stroke="none" stroke-width="1.3"/>
+<path d="M70 251 H108 V277 H70 Z M67 282 H111 M76 260 L82 265 L76 270 M87 270 H98" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="134" y="260" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#162f45" text-anchor="start">Kali Linux</text>
+<text x="134" y="286" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#516477" text-anchor="start">Authorized security testing</text>
+<text x="62" y="323" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#8f303b" text-anchor="start">eth1   ·   192.168.10.10</text>
+<path d="M244 345 V408" fill="none" stroke="#324e68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="139" y="353" width="210" height="54" rx="9" fill="#fff" stroke="#ccd5df" stroke-width="1.3"/>
+<text x="244" y="374" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#203b52" text-anchor="middle">Controlled test traffic</text>
+<text x="244" y="394" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#475d71" text-anchor="middle">HTTP · SSH · network</text>
+<rect x="44" y="414" width="400" height="287" rx="12" fill="#fff" stroke="#dcb6b8" stroke-width="1.3"/>
+<rect x="60" y="431" width="48" height="48" rx="9" fill="#a43840" stroke="none" stroke-width="1.3"/>
+<rect x="72" y="441" width="24" height="28" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M76 450 H92 M76 459 H92" stroke="#fff" stroke-width="2"/>
+<text x="121" y="450" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#142c44" text-anchor="start">Ubuntu Target / DVWA</text>
+<text x="121" y="475" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#8f303b" text-anchor="start">ens38   ·   192.168.10.20</text>
+<rect x="62" y="492" width="364" height="60" rx="9" fill="#fff" stroke="#c9d6e2" stroke-width="1.3"/>
+<rect x="74" y="503" width="38" height="38" rx="8" fill="#a43840" stroke="none" stroke-width="1.3"/>
+<text x="93" y="528" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">WEB</text>
+<text x="124" y="517" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142c44" text-anchor="start">Apache + DVWA</text>
+<text x="124" y="537" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#425a70" text-anchor="start">Web application and HTTP logs</text>
+<rect x="62" y="560" width="364" height="60" rx="9" fill="#fff" stroke="#c9d6e2" stroke-width="1.3"/>
+<rect x="74" y="571" width="38" height="38" rx="8" fill="#1b6599" stroke="none" stroke-width="1.3"/>
+<text x="93" y="596" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">H</text>
+<text x="124" y="585" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142c44" text-anchor="start">Wazuh Agent 001</text>
+<text x="124" y="605" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#425a70" text-anchor="start">FIM · authentication · SCA</text>
+<text x="65" y="646" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#425a70" text-anchor="start">Chrony local time source  ·  UDP 123</text>
+<rect x="60" y="660" width="368" height="27" rx="6" fill="#e4eef7" stroke="none" stroke-width="1.3"/>
+<text x="244" y="679" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#164c76" text-anchor="middle">ens37  ·  Management 192.168.123.20</text>
+<rect x="600" y="220" width="400" height="481" rx="12" fill="#fff" stroke="#a9cadf" stroke-width="1.3"/>
+<text x="618" y="249" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#142c44" text-anchor="start">Ubuntu NIDS / HIDS</text>
+<text x="618" y="274" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#425a70" text-anchor="start">ens38   ·   Management interface</text>
+<rect x="618" y="288" width="364" height="32" rx="6" fill="#dcecf9" stroke="none" stroke-width="1.3"/>
+<text x="800" y="309" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#155481" text-anchor="middle">ens37  ·  Passive capture  ·  No IP</text>
+<rect x="618" y="334" width="364" height="60" rx="9" fill="#fff" stroke="#c9d6e2" stroke-width="1.3"/>
+<rect x="630" y="345" width="38" height="38" rx="8" fill="#ca6c2a" stroke="none" stroke-width="1.3"/>
+<text x="649" y="370" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">S</text>
+<text x="680" y="359" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142c44" text-anchor="start">Suricata</text>
+<text x="680" y="379" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#425a70" text-anchor="start">Network signatures · eve.json</text>
+<rect x="618" y="402" width="364" height="60" rx="9" fill="#fff" stroke="#c9d6e2" stroke-width="1.3"/>
+<rect x="630" y="413" width="38" height="38" rx="8" fill="#1b6599" stroke="none" stroke-width="1.3"/>
+<text x="649" y="438" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Z</text>
+<text x="680" y="427" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142c44" text-anchor="start">Zeek</text>
+<text x="680" y="447" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#425a70" text-anchor="start">Protocol telemetry · JSON logs</text>
+<rect x="618" y="470" width="364" height="60" rx="9" fill="#fff" stroke="#c9d6e2" stroke-width="1.3"/>
+<rect x="630" y="481" width="38" height="38" rx="8" fill="#296fc2" stroke="none" stroke-width="1.3"/>
+<text x="649" y="506" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">W</text>
+<text x="680" y="495" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142c44" text-anchor="start">Wazuh Manager</text>
+<text x="680" y="515" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#425a70" text-anchor="start">Host analysis · alerts.json</text>
+<path d="M800 534 V552" fill="none" stroke="#324e68" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="618" y="557" width="364" height="60" rx="9" fill="#fff" stroke="#c9d6e2" stroke-width="1.3"/>
+<rect x="630" y="568" width="38" height="38" rx="8" fill="#276c57" stroke="none" stroke-width="1.3"/>
+<text x="649" y="593" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">UF</text>
+<text x="680" y="582" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142c44" text-anchor="start">Universal Forwarder</text>
+<text x="680" y="602" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#425a70" text-anchor="start">Three log sources · TCP output</text>
+<rect x="618" y="638" width="364" height="44" rx="7" fill="#edf5fa" stroke="none" stroke-width="1.3"/>
+<text x="800" y="655" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#31526e" text-anchor="middle">Local manager monitoring: agent 000</text>
+<text x="800" y="674" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#516477" text-anchor="middle">Persistent capture and service startup</text>
+<path d="M444 308 H502 V306 H599" fill="none" stroke="#324e68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7" marker-end="url(#arrow)"/>
+<rect x="447" y="246" width="144" height="54" rx="9" fill="#fff" stroke="#ccd5df" stroke-width="1.3"/>
+<text x="519" y="267" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#203b52" text-anchor="middle">Passive capture</text>
+<text x="519" y="287" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#475d71" text-anchor="middle">Peer L2 traffic</text>
+<path d="M444 590 H520 V500 H599" fill="none" stroke="#324e68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="447" y="524" width="144" height="57" rx="8" fill="#fff" stroke="#c6d5df" stroke-width="1.3"/>
+<text x="519" y="542" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#203b52" text-anchor="middle">Agent events</text>
+<text x="519" y="560" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#475d71" text-anchor="middle">TCP 1514</text>
+<text x="519" y="575" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#475d71" text-anchor="middle">Enroll: 1515</text>
+<rect x="1156" y="220" width="400" height="481" rx="12" fill="#fff" stroke="#a7d0bd" stroke-width="1.3"/>
+<text x="1174" y="249" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#142c44" text-anchor="start">Ubuntu SOC Server</text>
+<text x="1174" y="274" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#425a70" text-anchor="start">ens37   ·   Management interface</text>
+<rect x="1174" y="291" width="364" height="60" rx="9" fill="#fff" stroke="#c9d6e2" stroke-width="1.3"/>
+<rect x="1186" y="302" width="38" height="38" rx="8" fill="#276c57" stroke="none" stroke-width="1.3"/>
+<text x="1205" y="327" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">SIEM</text>
+<text x="1236" y="316" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142c44" text-anchor="start">Splunk Enterprise</text>
+<text x="1236" y="336" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#425a70" text-anchor="start">Indexing · SPL · scheduled alerts</text>
+<rect x="1174" y="362" width="364" height="122" rx="9" fill="#eef6f2" stroke="#c7ded3" stroke-width="1.3"/>
+<text x="1190" y="387" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#276c57" text-anchor="start">Dedicated security indexes</text>
+<circle cx="1193" cy="405" r="3.7" fill="#276c57"/>
+<text x="1205" y="411" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203b52" text-anchor="start">nids_suricata</text>
+<circle cx="1193" cy="432" r="3.7" fill="#276c57"/>
+<text x="1205" y="438" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203b52" text-anchor="start">nids_zeek</text>
+<circle cx="1193" cy="459" r="3.7" fill="#276c57"/>
+<text x="1205" y="465" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#203b52" text-anchor="start">hids_wazuh</text>
+<path d="M1356 485 V554" fill="none" stroke="#324e68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1241" y="491" width="230" height="54" rx="9" fill="#fff" stroke="#ccd5df" stroke-width="1.3"/>
+<text x="1356" y="512" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#203b52" text-anchor="middle">Splunk REST API</text>
+<text x="1356" y="532" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#475d71" text-anchor="middle">TCP 8089 · datasource</text>
+<rect x="1174" y="557" width="364" height="60" rx="9" fill="#fff" stroke="#c9d6e2" stroke-width="1.3"/>
+<rect x="1186" y="568" width="38" height="38" rx="8" fill="#d37a27" stroke="none" stroke-width="1.3"/>
+<text x="1205" y="593" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">G</text>
+<text x="1236" y="582" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#142c44" text-anchor="start">Grafana</text>
+<text x="1236" y="602" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#425a70" text-anchor="start">NIDS · HIDS · Unified SOC</text>
+<rect x="1174" y="638" width="364" height="44" rx="7" fill="#e4f2eb" stroke="none" stroke-width="1.3"/>
+<text x="1356" y="655" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#276c57" text-anchor="middle">Security operations and correlation</text>
+<text x="1356" y="674" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#516477" text-anchor="middle">Management UI: 8000 / Grafana: 3000</text>
+<path d="M1000 587 H1078 V321 H1155" fill="none" stroke="#324e68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="1005" y="420" width="125" height="54" rx="9" fill="#fff" stroke="#ccd5df" stroke-width="1.3"/>
+<text x="1067.5" y="441" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#203b52" text-anchor="middle">JSON logs</text>
+<text x="1067.5" y="461" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#475d71" text-anchor="middle">TCP 9997</text>
+<rect x="24" y="742" width="1552" height="92" rx="12" fill="#e8eff6" stroke="#c6d4e1" stroke-width="1.3"/>
+<text x="48" y="771" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#142c44" text-anchor="start">MANAGEMENT NETWORK  •  VMnet1  •  192.168.123.0/24</text>
+<text x="48" y="800" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#425a70" text-anchor="start">Target ↔ Sensor ↔ SOC   |   Agent enrollment and events, log forwarding, administration and clock synchronization</text>
+<path d="M1135 765 H1190" fill="none" stroke="#324e68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7" marker-end="url(#arrow)"/>
+<text x="1204" y="771" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#425a70" text-anchor="start">Observed traffic</text>
+<path d="M1135 797 H1190" fill="none" stroke="#324e68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1204" y="803" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#425a70" text-anchor="start">Telemetry / API</text>
+<text x="24" y="867" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#536a80" text-anchor="start">DESIGN VIEW   /   NAT disabled during experiments   /   Dedicated L2 capture   /   No native Wazuh Indexer</text>
+<text x="1576" y="867" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#536a80" text-anchor="end">HYBRID SOC LAB</text>
+</svg>
