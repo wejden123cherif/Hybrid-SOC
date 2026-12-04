@@ -51,6 +51,22 @@ flowchart LR
 | Visualization design | Grafana |
 | Infrastructure | Chrony, systemd, Linux networking |
 
+## Implementation highlights in screenshots
+
+### Centralized network telemetry — Splunk
+
+![Splunk search showing 10,885 events across the Suricata and Zeek indexes](evidence/splunk/centralized-nids-ingestion.png)
+
+A recorded ingestion check returned 3,999 Suricata events and 6,886 Zeek events, both extracted as JSON. These counts include ordinary telemetry, not just security alerts.
+
+### Endpoint monitoring — Wazuh
+
+![Wazuh Manager lists the registered Target agent as active](evidence/wazuh/agent-enrollment.png)
+
+The manager reports the local identity 000 and remote agent 001 (target-server), with an initial integrity scan completed.
+
+See the [implementation evidence gallery](evidence/README.md) for protocol telemetry, alert configuration, service availability and clock synchronization.
+
 ## Explore the repository
 
 | Section | Contents |
