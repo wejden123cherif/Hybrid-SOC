@@ -1,0 +1,35 @@
+# Secrets and local overrides
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.keystore
+client.keys
+authd.pass
+splunk.secret
+user-seed.conf
+config.inc.php
+secrets/
+private/
+# Raw security data
+*.log
+*.pcap
+*.pcapng
+alerts.json
+eve.json
+*.db
+# VM artifacts
+*.vmdk
+*.vmem
+*.vmsn
+*.vmss
+*.iso
+*.ova
+*.nvram
+# Temporary files
+*.bak
+*.swp
+__pycache__/
+.DS_Store
+Thumbs.db

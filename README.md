@@ -1,35 +1,63 @@
 # Hybrid Security Operations Center
 
-**Network detection · Endpoint monitoring · Security analytics**
+**Network intrusion detection · Endpoint security · SIEM engineering**
 
-A resource-conscious SOC engineering laboratory integrating Suricata, Zeek, Wazuh and Splunk on four VMware virtual machines, with Grafana as the planned visualization layer.
+A hands-on SOC engineering laboratory built on four VMware virtual machines. The design brings together network telemetry, host security events and centralized analytics within a segmented, resource-constrained environment.
 
 ## Architecture
 
 ```mermaid
-flowchart TD
-  K[Kali Linux] -->|Isolated monitored network| T[Ubuntu Target / DVWA]
-  K -. Passive observation .-> N[Suricata and Zeek]
-  T -. Passive observation .-> N
-  T -->|Wazuh Agent TCP 1514| W[Wazuh Manager]
-  subgraph Sensor[Combined NIDS / HIDS server]
-    N --> F[Universal Forwarder]
-    W -. Planned alert forwarding .-> F
+flowchart LR
+  subgraph MON["Monitored network — 192.168.10.0/24"]
+    K["Kali · .10"] --> T["Ubuntu / DVWA · .20"]
   end
-  F -->|TCP 9997| S[Splunk Enterprise]
-  S -. Planned datasource .-> G[Grafana]
+  subgraph SENSOR["Detection server — 192.168.123.11"]
+    N["Suricata + Zeek"] --> F["Universal Forwarder"]
+    W["Wazuh Manager"] --> F
+  end
+  K -. passive capture .-> N
+  T -. passive capture .-> N
+  T -->|"Agent events · 1514/TCP"| W
+  F -->|"9997/TCP"| S["Splunk Enterprise · 192.168.123.30"]
+  S --> G["Grafana visualization"]
 ```
 
-## Implementation status
+*Diagram represents the target architecture.*
 
-| Component | Evidence status |
+## Engineering highlights
+
+- Dedicated management and monitored networks; an unnumbered passive capture interface.
+- Custom Suricata signatures and a Zeek failed-connection notice policy.
+- Centralized JSON ingestion into separate Splunk indexes.
+- Wazuh Manager and authenticated remote agent; real-time FIM for system and web directories.
+- Detection-oriented SPL searches, scheduled alert definitions and cross-source correlation design.
+- Resource-aware consolidation of detection components on a 16 GB physical host.
+
+## Technology stack
+
+| Layer | Components |
 |---|---|
-| Network segmentation and passive capture | Validated |
-| Suricata and Zeek | Running; custom detections configured |
-| Splunk NIDS ingestion | Validated |
-| Wazuh Manager and remote agent | Validated |
-| Real-time FIM | Configuration validated |
-| HIDS forwarding, hybrid correlation and Grafana | Proposed / awaiting lab validation |
-| Combined security experiments | Not yet executed |
+| Virtualization | VMware Workstation |
+| Endpoints | Ubuntu 24.04, Kali Linux, Apache, DVWA |
+| Network security | Suricata 7.0.3, Zeek 8.0 |
+| Host security | Wazuh 4.14.11 |
+| SIEM | Splunk Enterprise and Universal Forwarder 10.4.3 |
+| Visualization design | Grafana |
+| Infrastructure | Chrony, systemd, Linux networking |
 
-This repository documents an authorized educational lab. Configuration examples are reconstructed from implementation records, not a byte-for-byte export of the live machines. No experimental outcomes are fabricated.
+## Explore the repository
+
+| Section | Contents |
+|---|---|
+| [Architecture](docs/architecture.md) | Addressing, network boundaries, telemetry flow |
+| [Configuration library](configs/README.md) | Network, Suricata, Zeek, Wazuh, Splunk and systemd examples |
+| [Detection catalog](detections/README.md) | SPL, alert schedules and correlation logic |
+| [Deployment guide](docs/deployment.md) | Ordered build and verification procedures |
+| [Visualization](dashboards/README.md) | Dashboard design and datasource contract |
+| [Engineering notes](docs/troubleshooting.md) | Real troubleshooting and design decisions |
+| [Validation methodology](experiments/README.md) | Controlled tests and evidence collection |
+| [Implementation evidence](evidence/README.md) | Recorded operational checks |
+
+## Scope
+
+Configuration files are sanitized, reproducible reference examples reconstructed from the lab. The repository also includes design templates for extending the implementation. All testing belongs on authorized, isolated systems. No production credentials or raw sensitive telemetry are distributed.

@@ -1,0 +1,13 @@
+[Unit]
+Description=Zeek network monitor
+Requires=nids-capture.service
+After=nids-capture.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/zeek/bin/zeekctl deploy
+ExecStop=/opt/zeek/bin/zeekctl stop
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

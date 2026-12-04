@@ -1,0 +1,14 @@
+<!-- Detection rule templates: confirm built-in parent IDs and decoded fields with local ruleset. -->
+<group name="local,">
+  <rule id="100101" level="12">
+    <if_sid>550,554</if_sid>
+    <field name="file" type="pcre2">^/var/www/html/.*\.php$</field>
+    <description>PHP file created or modified in monitored web root</description>
+    <mitre><id>T1505.003</id></mitre>
+  </rule>
+  <rule id="100102" level="10">
+    <if_sid>5902</if_sid>
+    <description>Local user account created</description>
+    <mitre><id>T1136.001</id></mitre>
+  </rule>
+</group>

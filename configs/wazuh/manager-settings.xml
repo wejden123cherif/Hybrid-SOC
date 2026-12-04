@@ -1,0 +1,11 @@
+<!-- Reference settings for a manager-only architecture. CVE functionality is separate from alert forwarding. -->
+<ossec_config>
+  <vulnerability-detection>
+    <enabled>yes</enabled>
+    <index-status>no</index-status>
+    <feed-update-interval>60m</feed-update-interval>
+  </vulnerability-detection>
+  <indexer>
+    <enabled>no</enabled>
+  </indexer>
+</ossec_config>
